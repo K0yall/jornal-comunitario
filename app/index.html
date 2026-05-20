@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Voz do Bairro - Jornal Comunitário</title>
+    <style>
+        :root {
+            --primary: #111111;
+            --accent: #962d22;
+            --accent-light: rgba(150, 45, 34, 0.1);
+            --bg-paper: #f5f2eb; /* Tom de papel jornal legítimo */
+            --card-bg: #ffffff;
+            --text-main: #1a1a1a;
+            --text-muted: #5a5a5a;
+            --border-ink: #111111;
+            --border-light: #e0dacb;
+            --radius: 4px; /* Bordas levemente suavizadas mantendo o estilo editorial */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body { 
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Georgia, serif; 
+            background-color: var(--bg-paper);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0 30px 60px 30px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        /* Cabeçalho de Imprensa com Efeito de Animação de Entrada */
+        header {
+            text-align: center;
+            padding: 50px 0 25px 0;
+            border-bottom: 5px double var(--border-ink);
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        header h1 {
+            font-family: 'Georgia', serif;
+            font-size: 3.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -1.5px;
+            text-transform: uppercase;
+        }
+
+        header .meta-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-ink);
+            margin-top: 15px;
+            padding-top: 10px;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* Layout em Duas Colunas */
+        .portal-grid {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 45px;
+            align-items: start;
+        }
+
+        /* Coluna Esquerda: Formulário de Redação Interativo */
+        .sidebar-redacao { 
+            background: var(--card-bg); 
+            padding: 28px; 
+            border: 1px solid var(--border-light);
+            border-top: 6px solid var(--primary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .sidebar-redacao:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        .sidebar-redacao h3 {
+            font-family: 'Georgia', serif;
+            font-size: 1.3rem;
+            margin-bottom: 22px;
+            color: var(--primary);
+            border-bottom: 1px dashed var(--border-light);
+            padding-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+        }
+
+        /* Inputs Modernos com Efeito Glow Sutil */
+        input[type="text"], textarea { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #b5ae9e;
+            background-color: #fdfdfc;
+            font-family: inherit;
+            font-size: 0.95rem;
+            border-radius: var(--radius);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px var(--accent-light);
+        }
+
+        /* Botão com Efeito de Feedback Tátil */
+        button { 
+            width: 100%;
+            background: var(--primary); 
+            color: white; 
+            padding: 14px; 
+            border: none; 
+            border-radius: var(--radius);
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:hover { 
+            background: var(--accent);
+            box-shadow: 0 4px 12px rgba(150, 45, 34, 0.2);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* Coluna Direita: Feed Principal */
+        .feed-noticias {
+            border-left: 1px solid var(--border-light);
+            padding-left: 45px;
+        }
+
+        .feed-title {
+            font-family: 'Georgia', serif;
+            font-size: 2.1rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        /* Cartão de Notícia Moderno: Efeito Reveal ao passar o mouse */
+        .noticia { 
+            background: transparent;
+            padding-bottom: 35px;
+            margin-bottom: 35px; 
+            border-bottom: 1px solid var(--border-light);
+            animation: fadeInUp 0.6s ease-out both;
+            transition: all 0.3s ease;
+        }
+
+        .noticia h3 {
+            font-family: 'Georgia', serif;
+            font-size: 1.8rem;
+            font-weight: bold;
+            line-height: 1.25;
+            margin-bottom: 12px;
+            color: var(--primary);
+            transition: color 0.2s ease;
+            display: inline-block;
+        }
+
+        .noticia:hover h3 {
+            color: var(--accent);
+        }
+
+        .noticia p {
+            color: #252525;
+            font-size: 1.15rem;
+            font-family: 'Georgia', serif;
+            line-height: 1.65;
+            text-align: justify;
+            white-space: pre-line;
+        }
+
+        /* Efeito de Carregamento Fluido (Skeleton Loader) */
+        .skeleton {
+            background: linear-gradient(90deg, #e8e3d5 25%, #f0ebd9 50%, #e8e3d5 75%);
+            background-size: 200% 100%;
+            animation: loadingPulse 1.5s infinite;
+            border-radius: var(--radius);
+            margin-bottom: 15px;
+        }
+        .skeleton-title { height: 28px; width: 70%; }
+        .skeleton-text { height: 16px; width: 100%; margin-bottom: 8px; }
+        .skeleton-text-short { height: 16px; width: 40%; }
+
+        .empty-text {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            color: var(--text-muted);
+            padding: 50px 0;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* Definições das Animações CSS CSS3 */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes loadingPulse {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Responsividade para Telas Menores */
+        @media (max-width: 850px) {
+            .portal-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .feed-noticias {
+                border-left: none;
+                padding-left: 0;
+            }
+            header h1 { font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>A Voz do Bairro</h1>
+            <div class="meta-bar">
+                <span>Edição Comunitária Diária</span>
+                <span id="data-atual">Gazeta Local</span>
+            </div>
+        </header>
+        
+        <div class="portal-grid">
+            
+            <aside class="sidebar-redacao">
+                <h3>Mesa de Redação</h3>
+                <form action="/noticias" method="POST">
+                    <div class="form-group">
+                        <label for="titulo">Manchete / Título</label>
+                        <input type="text" id="titulo" name="titulo" placeholder="Digite o título da matéria..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="conteudo">Corpo do Texto</label>
+                        <textarea id="conteudo" name="conteudo" rows="6" placeholder="Redija o artigo completo aqui..." required></textarea>
+                    </div>
+                    <button type="submit">Publicar Matéria</button>
+                </form>
+            </aside>
+
+            <main class="feed-noticias">
+                <h2 class="feed-title">Crônicas & Acontecimentos Recentes</h2>
+                <div id="lista-noticias">
+                    <div style="padding-bottom: 30px;">
+                        <div class="skeleton skeleton-title"></div>
+                        <div class="skeleton skeleton-text"></div>
+                        <div class="skeleton skeleton-text"></div>
+                        <div class="skeleton skeleton-text-short"></div>
+                    </div>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <script>
+        // Data atual elegante
+        const opcoes = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('data-atual').innerText = new Date().toLocaleDateString('pt-BR', opcoes);
+
+        // Buscar dados do Back-End
+        fetch('/api/noticias')
+            .then(response => response.json())
+            .then(data => {
+                const lista = document.getElementById('lista-noticias');
+                lista.innerHTML = '';
+                
+                if (data.length === 0) {
+                    lista.innerHTML = '<div class="empty-text">Nenhum artigo publicado nos arquivos do jornal até o momento.</div>';
+                    return;
+                }
+                
+                // Exibe as notícias aplicando delay incremental de animação para efeito cascata fluido
+                data.forEach((noticia, index) => {
+                    const artigo = document.createElement('article');
+                    artigo.className = 'noticia';
+                    artigo.style.animationDelay = `${index * 0.1}s`;
+                    artigo.innerHTML = `
+                        <h3>${escapeHTML(noticia.titulo)}</h3>
+                        <p>${escapeHTML(noticia.conteudo)}</p>
+                    `;
+                    lista.appendChild(artigo);
+                });
+            })
+            .catch(err => {
+                const lista = document.getElementById('lista-noticias');
+                lista.innerHTML = '<div class="empty-text" style="color: var(--accent);">Falha na conexão com os arquivos centrais.</div>';
+                console.error(err);
+            });
+
+        // Proteção essencial contra XSS
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+    </script>
+</body>
+</html>

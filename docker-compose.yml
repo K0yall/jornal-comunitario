@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  # Container do Banco de Dados PostgreSQL
+  db:
+    image: postgres:15-alpine
+    container_name: jornal_db_container
+    restart: always
+    environment:
+      POSTGRES_USER: jornal_user
+      POSTGRES_DB: jornal_db
+      POSTGRES_PASSWORD: senha123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - jornal_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jornal_user -d jornal_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Container da Aplicação do Jornal
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jornal_app_container
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_HOST=db
+      - DB_USER=jornal_user
+      - DB_NAME=jornal_db
+      - DB_PASSWORD=senha123
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - jornal_network
+
+# Configuração do Volume para Persistência de Dados
+volumes:
+  postgres_data:
+
+# Configuração da Rede Isolada para Comunicação
+networks:
+  jornal_network:
+    driver: bridge
